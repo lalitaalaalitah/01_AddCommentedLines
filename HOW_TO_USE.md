@@ -119,10 +119,16 @@ This generates the extension `.vsix` bundle in the project root directory.
 
 ### Publishing to Registries
 ```bash
-# Publish to Visual Studio Code Marketplace
+# Publish using npm scripts (prompts for PAT if not logged in)
 npm run publish:vsce
-
-# Publish to Open VSX Registry
 npm run publish:ovsx
+
+# Publish packaged .vsix directly with tokens (e.g. from agenix)
+npx @vscode/vsce publish -i latex-vertical-comment-formatter-<version>.vsix -p "$(cat ~/.config/secrets/vsce_pat)"
+npx ovsx publish latex-vertical-comment-formatter-<version>.vsix -p "$(cat ~/.config/secrets/ovsx_pat)"
+
+# Or using environment variables
+npx @vscode/vsce publish -i latex-vertical-comment-formatter-<version>.vsix -p "$VSCE_PAT"
+npx ovsx publish latex-vertical-comment-formatter-<version>.vsix -p "$OVSX_PAT"
 ```
 

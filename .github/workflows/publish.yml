@@ -9,6 +9,8 @@ on:
 jobs:
   build-and-publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -29,19 +31,27 @@ jobs:
         run: npx @vscode/vsce package -o latex-vertical-comment-formatter.vsix
 
       - name: Publish to VS Code Marketplace
-        if: ${{ secrets.VSCE_PAT != '' }}
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: npx @vscode/vsce publish -i latex-vertical-comment-formatter.vsix -p $VSCE_PAT --skip-duplicate
+        run: |
+          if [ -n "$VSCE_PAT" ]; then
+            npx @vscode/vsce publish -i latex-vertical-comment-formatter.vsix -p "$VSCE_PAT" --skip-duplicate
+          else
+            echo "VSCE_PAT not set; skipping VS Code Marketplace publish."
+          fi
 
       - name: Publish to Open VSX Registry
-        if: ${{ secrets.OVSX_PAT != '' }}
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
-        run: npx ovsx publish latex-vertical-comment-formatter.vsix -p $OVSX_PAT --skip-duplicate
+        run: |
+          if [ -n "$OVSX_PAT" ]; then
+            npx ovsx publish latex-vertical-comment-formatter.vsix -p "$OVSX_PAT" --skip-duplicate
+          else
+            echo "OVSX_PAT not set; skipping Open VSX publish."
+          fi
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           files: latex-vertical-comment-formatter.vsix
           draft: false
