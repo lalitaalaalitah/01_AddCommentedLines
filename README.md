@@ -28,7 +28,7 @@ This extension automatically inserts, normalizes, and enforces a configurable nu
 - **Tag Markers:** `%<*1>%`, `%</1>%`, `%<*१>%`, `%</१>%`, `%<*2>%`, `%</2>%`
 - **TeX Block Markers:** `\pstart%`, `\pend%` (and variants without `%`)
 - **Environment Boundaries:** `\begin{vyAkhyA}`, `\end{vyAkhyA}`, `\begin{Jnanankusham}`, `\begin{Pathabhedah}`, etc.
-- **Structural Commands:** `\section`, `\subsection`, `\subsubsection`, `\shlokaH`, `\granthaH`
+- **Structural Commands:** `\part`, `\chapter`, `\section`, `\subsection`, `\subsubsection`, `\adhikaraNam`, `\shlokaH`, `\uddharaNashlokaH`, `\sUtram`
 
 ### Key Features
 
@@ -107,7 +107,7 @@ Customize extension behavior in VS Code settings (`settings.json`):
 | `latexVerticalCommentFormatter.targetPatterns.tagMarkers` | `true` | Include tag markers (e.g. `%<*1>%`, `%</1>%`, `%<*१>%`, `%</१>`). |
 | `latexVerticalCommentFormatter.targetPatterns.pstartPend` | `true` | Include `\pstart%` and `\pend%` block markers. |
 | `latexVerticalCommentFormatter.targetPatterns.environments` | `true` | Include `\begin{...}` and `\end{...}` boundaries. |
-| `latexVerticalCommentFormatter.targetPatterns.structuralCommands` | `true` | Include `\section`, `\subsection`, `\shlokaH`, `\granthaH`. |
+| `latexVerticalCommentFormatter.targetPatterns.structuralCommands` | `true` | Include `\section`, `\subsection`, `\adhikaraNam`, `\shlokaH`, `\uddharaNashlokaH`, `\sUtram` (ignores inline `\granthaH` and commands inside footnotes). |
 
 
 ---

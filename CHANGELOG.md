@@ -2,6 +2,15 @@
 
 All notable changes to the **LaTeX Vertical Comment Formatter** extension will be documented in this file.
 
+## [2.0.0] - 2026-11-30
+
+### Changed
+- Removed inline `\granthaH` from `STRUCTURAL_CMD_PATTERN` so prose citations inside `\pstart` / `\pend` are no longer split by vertical `%` blocks.
+- Added `\part`, `\chapter`, `\adhikaraNam`, `\uddharaNashlokaH`, and `\sUtram`/`\sUtramm` to structural commands.
+- Added brace-depth tracking so multi-line structural commands (e.g. `\shlokaH{ ... }`, `\uddharaNashlokaH{ ... }`) are wrapped *outside* `{ ... }` rather than injecting `%` lines inside the argument.
+- Suppressed vertical `%` padding inside footnote and critical apparatus scopes (`\Afootnote`, `\Bfootnote`, `\Cfootnote`, `\Dfootnote`, `\footnote`, `\edtext`).
+- Excluded non-structural layout/math environments (`itemize`, `enumerate`, `tabular`, `cases`, `center`, `quote`, etc.) from `ENV_BOUNDARY_PATTERN`.
+
 ## [1.2.0] - 2026-08-09
 
 ### Added

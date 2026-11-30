@@ -2,7 +2,7 @@
   "name": "latex-vertical-comment-formatter",
   "displayName": "LaTeX Vertical Comment Formatter",
   "description": "Enforces exact 3-commented-line (%) vertical block structure around structural tags, TeX markers, LaTeX environments, and section commands.",
-  "version": "1.2.0",
+  "version": "2.0.0",
 
   "publisher": "lalitaalaalitah",
   "author": {
@@ -99,7 +99,7 @@
         "latexVerticalCommentFormatter.targetPatterns.structuralCommands": {
           "type": "boolean",
           "default": true,
-          "description": "Include structural commands (\\section, \\subsection, \\subsubsection, \\shlokaH, \\granthaH)."
+          "description": "Include structural commands (\\part, \\chapter, \\section, \\subsection, \\subsubsection, \\adhikaraNam, \\shlokaH, \\uddharaNashlokaH, \\sUtram)."
         }
       }
     }

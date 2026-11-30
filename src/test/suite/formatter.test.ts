@@ -21,7 +21,10 @@ suite("LaTeX Vertical Comment Formatter Test Suite", () => {
     assert.strictEqual(isTargetLine("    \\end{Pathabhedah}"), true);
     assert.strictEqual(isTargetLine("\\section{Title}"), true);
     assert.strictEqual(isTargetLine("    \\shlokaH{text}"), true);
+    assert.strictEqual(isTargetLine("    \\uddharaNashlokaH{text}"), true);
 
+    assert.strictEqual(isTargetLine("    \\granthaH{यजुर्वेदे}"), false);
+    assert.strictEqual(isTargetLine("    \\begin{itemize}"), false);
     assert.strictEqual(isTargetLine("Normal LaTeX text line"), false);
     assert.strictEqual(isTargetLine("% just a regular comment"), false);
   });
@@ -63,11 +66,46 @@ suite("LaTeX Vertical Comment Formatter Test Suite", () => {
     assert.strictEqual(result.includes("%</१>%"), true);
   });
 
-  test("formatLatexComments removes unwanted blank lines between comment blocks", () => {
+  test("formatLatexComments removes unwanted blank lines and wraps multi-line \\shlokaH outside braces", () => {
     const input = `\\begin{Jnanankusham}\n\n    %<*२>%\n\n    \\pstart%\n\n        \\shlokaH{\n            Text\n        }\n\n    \\pend%\n    %</२>%\n\n\\end{Jnanankusham}`;
-    const expected = `%\n%\n%\n\\begin{Jnanankusham}\n    %\n    %\n    %\n    %<*२>%\n    %\n    %\n    %\n    \\pstart%\n        %\n        %\n        %\n        \\shlokaH{\n        %\n        %\n        %\n            Text\n        }\n    %\n    %\n    %\n    \\pend%\n    %\n    %\n    %\n    %</२>%\n%\n%\n%\n\\end{Jnanankusham}\n%\n%\n%`;
+    const expected = `%\n%\n%\n\\begin{Jnanankusham}\n    %\n    %\n    %\n    %<*२>%\n    %\n    %\n    %\n    \\pstart%\n        %\n        %\n        %\n        \\shlokaH{\n            Text\n        }\n    %\n    %\n    %\n    \\pend%\n    %\n    %\n    %\n    %</२>%\n%\n%\n%\n\\end{Jnanankusham}\n%\n%\n%`;
     const result = formatLatexComments(input, { commentCount: 3 });
     assert.strictEqual(result, expected);
+    assert.strictEqual(formatLatexComments(result, { commentCount: 3 }), expected);
+  });
+
+  test("formatLatexComments ignores inline \\granthaH and commands inside footnotes/apparatus", () => {
+    const input = [
+      `\\pstart%`,
+      `    \\granthaH{यजुर्वेदे} उक्तम् ।`,
+      `    \\edtext{पाठः}{%`,
+      `        \\Bfootnote{%`,
+      `            \\uddharaNashlokaH{`,
+      `                श्लोकः`,
+      `            }`,
+      `        }%`,
+      `    }`,
+      `\\pend%`,
+    ].join("\n");
+    const result = formatLatexComments(input, { commentCount: 3 });
+    const expected = [
+      `%`, `%`, `%`,
+      `\\pstart%`,
+      `%`, `%`, `%`,
+      `    \\granthaH{यजुर्वेदे} उक्तम् ।`,
+      `    \\edtext{पाठः}{%`,
+      `        \\Bfootnote{%`,
+      `            \\uddharaNashlokaH{`,
+      `                श्लोकः`,
+      `            }`,
+      `        }%`,
+      `    }`,
+      `%`, `%`, `%`,
+      `\\pend%`,
+      `%`, `%`, `%`,
+    ].join("\n");
+    assert.strictEqual(result, expected);
+    assert.strictEqual(formatLatexComments(result, { commentCount: 3 }), expected);
   });
 
   test("isContentTexDocument correctly filters out macro and driver files while allowing content files", () => {
