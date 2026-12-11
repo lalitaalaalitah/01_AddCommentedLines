@@ -5,7 +5,7 @@
  * Author: lalitaalaalitah
  * Website: https://www.lalitaalaalitah.com
  * GitHub: https://github.com/lalitaalaalitah
- * Version: 2.0.0
+ * Version: 2.1.0
  */
 
 
@@ -28,6 +28,17 @@ function getFormatterOptions(): FormatterOptions {
       structuralCommands: config.get<boolean>("targetPatterns.structuralCommands", true),
     },
   };
+}
+
+/**
+ * Expands a selection/formatting range to full lines so leading indentation on
+ * the first line is never stripped before formatting.
+ */
+function expandRangeToFullLines(document: vscode.TextDocument, range: vscode.Range): vscode.Range {
+  const startPos = new vscode.Position(range.start.line, 0);
+  const endLineLength = document.lineAt(range.end.line).text.length;
+  const endPos = new vscode.Position(range.end.line, endLineLength);
+  return new vscode.Range(startPos, endPos);
 }
 
 /**
@@ -120,7 +131,8 @@ export function activate(context: vscode.ExtensionContext) {
   // 2. Document Range Formatting Edit Provider (Format Selection)
   const rangeFormattingProvider = vscode.languages.registerDocumentRangeFormattingEditProvider(selector, {
     provideDocumentRangeFormattingEdits(document: vscode.TextDocument, range: vscode.Range): vscode.TextEdit[] {
-      const text = document.getText(range);
+      const fullLineRange = expandRangeToFullLines(document, range);
+      const text = document.getText(fullLineRange);
       const options = getFormatterOptions();
       const formatted = formatLatexComments(text, options);
 
@@ -132,7 +144,7 @@ export function activate(context: vscode.ExtensionContext) {
         return [];
       }
 
-      return [vscode.TextEdit.replace(range, formatted)];
+      return [vscode.TextEdit.replace(fullLineRange, formatted)];
     },
   });
 
@@ -180,7 +192,7 @@ export function activate(context: vscode.ExtensionContext) {
         return;
       }
 
-      const range = editor.selection;
+      const range = expandRangeToFullLines(editor.document, editor.selection);
       const text = editor.document.getText(range);
       const options = getFormatterOptions();
       const formatted = formatLatexComments(text, options);

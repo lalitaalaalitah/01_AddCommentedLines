@@ -113,4 +113,25 @@ suite("LaTeX Vertical Comment Formatter Test Suite", () => {
     assert.strictEqual(isContentTexDocument("03_AllTexFiles.tex", "\\documentclass{book}\\input{shloka}"), false);
     assert.strictEqual(isContentTexDocument("shlokaH_1.tex", "\\pstart%\nText\n\\pend%"), true);
   });
+
+  test("formatLatexComments preserves content indentation inside nested environments and shlokaH", () => {
+    const input = [
+      `\\begin{advaitasiddhiH}%`,
+      `    \\shlokaH{%`,
+      `        पादः १\\`,
+      `        पादः २ \\edtext{पदम्}{%`,
+      `            \\Bfootnote{%`,
+      `                \\pratIkam{पदम्} = अर्थः ।%`,
+      `            }%`,
+      `        } ॥४॥%`,
+      `    }%`,
+      `\\end{advaitasiddhiH}%`,
+    ].join("\n");
+    const result = formatLatexComments(input, { commentCount: 3 });
+    assert.strictEqual(result.includes(`    \\shlokaH{%`), true);
+    assert.strictEqual(result.includes(`        पादः १\\`), true);
+    assert.strictEqual(result.includes(`            \\Bfootnote{%`), true);
+    assert.strictEqual(result.includes(`                \\pratIkam{पदम्} = अर्थः ।%`), true);
+    assert.strictEqual(formatLatexComments(result, { commentCount: 3 }), result);
+  });
 });

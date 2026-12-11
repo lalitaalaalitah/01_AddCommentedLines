@@ -2,6 +2,12 @@
 
 All notable changes to the **LaTeX Vertical Comment Formatter** extension will be documented in this file.
 
+## [2.1.0] - 2026-12-11
+
+### Fixed
+- Expanded selection/range formatting (`provideDocumentRangeFormattingEdits` and `formatSelection`) to full line boundaries via `expandRangeToFullLines` so mid-line selections never strip leading indentation on the first line before formatting.
+- Added unit test verifying content indentation preservation inside nested environments, `\shlokaH{...}`, and `\edtext`/`\Bfootnote` blocks.
+
 ## [2.0.0] - 2026-11-30
 
 ### Changed
