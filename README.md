@@ -1,6 +1,6 @@
 # LaTeX Vertical Comment Formatter for VS Code & Antigravity IDE
 
-[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](https://github.com/lalitaalaalitah/01_AddCommentedLines)
+[![Version](https://img.shields.io/badge/version-2.2.0-blue.svg)](https://github.com/lalitaalaalitah/01_AddCommentedLines)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Marketplace](https://img.shields.io/badge/VS%20Code-Marketplace-purple.svg)](https://marketplace.visualstudio.com/items?itemName=lalitaalaalitah.latex-vertical-comment-formatter)
 [![Open VSX](https://img.shields.io/badge/Open%20VSX-Registry-orange.svg)](https://open-vsx.org/extension/lalitaalaalitah/latex-vertical-comment-formatter)
@@ -15,7 +15,7 @@
 - **Website:** [https://www.lalitaalaalitah.com](https://www.lalitaalaalitah.com)
 - **GitHub Profile:** [https://github.com/lalitaalaalitah](https://github.com/lalitaalaalitah)
 - **Repository:** [https://github.com/lalitaalaalitah/01_AddCommentedLines](https://github.com/lalitaalaalitah/01_AddCommentedLines)
-- **Version:** `2.0.0`
+- **Version:** `2.2.0`
 
 ---
 
@@ -33,7 +33,8 @@ This extension automatically inserts, normalizes, and enforces a configurable nu
 ### Key Features
 
 - **Format on Save & Manual Format:** Seamlessly format files automatically when saving (`editor.formatOnSave` / `latexVerticalCommentFormatter.formatOnSave`) or manually via shortcut/command palette.
-- **Preserves Indentation:** Adapts to line indentation so `%` comments align with surrounding code structure.
+- **Preserves Indentation:** Adapts to line indentation, expands selection/range formatting to full lines, and uses the lesser (outer) indentation for `%` blocks between adjacent targets at different nesting depths.
+- **Scope-Aware Formatting:** Wraps multi-line structural commands (e.g. `\shlokaH{...}`) outside their braces and suppresses `%` injection inside footnotes/apparatus (`\Afootnote`, `\Bfootnote`, `\edtext`, etc.).
 - **Guaranteed Idempotency:** Running formatting multiple times yields the exact same clean output without accumulating redundant duplicate `%` lines.
 - **Smart Batch Workspace Formatting:** Format all content `.tex` files across your workspace in a single click with progress reporting, automatically skipping non-content macro definitions (`02_macros_*.tex`) and root project driver files (`03_AllTexFiles.tex`).
 - **Secondary Post-Formatter Execution:** Optionally kick a custom VS Code command (e.g. `latex-workshop.indent`) or CLI tool (e.g. `latexindent -w {file}`) automatically after formatting.
@@ -48,7 +49,9 @@ This extension automatically inserts, normalizes, and enforces a configurable nu
 ```latex
 %<*1>%
 \pstart%
-\shlokaH{धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः।}
+    \shlokaH{%
+        धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः।%
+    }%
 \pend%
 %</1>%
 ```
@@ -62,27 +65,17 @@ This extension automatically inserts, normalizes, and enforces a configurable nu
 %
 %
 %
-%
-%
-%
 \pstart%
 %
 %
 %
-    %
-    %
-    %
-    \shlokaH{धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः।}
-    %
-    %
-    %
+    \shlokaH{%
+        धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः।%
+    }%
 %
 %
 %
 \pend%
-%
-%
-%
 %
 %
 %
