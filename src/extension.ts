@@ -5,7 +5,7 @@
  * Author: lalitaalaalitah
  * Website: https://www.lalitaalaalitah.com
  * GitHub: https://github.com/lalitaalaalitah
- * Version: 2.1.0
+ * Version: 2.2.0
  */
 
 

@@ -5,7 +5,7 @@
  * Author: lalitaalaalitah
  * Website: https://www.lalitaalaalitah.com
  * GitHub: https://github.com/lalitaalaalitah
- * Version: 2.1.0
+ * Version: 2.2.0
  *
  * Description:
  *   Core formatting module for LaTeX critical edition files. Inserts, normalizes,
@@ -173,6 +173,7 @@ export function formatLatexComments(content: string, options?: FormatterOptions)
   let braceDepth = 0;
   let suppressUntilDepth: number | null = null;
   let pendingCmdClose: { depth: number; indent: string } | null = null;
+  let lastTrailingIndent: string | null = null;
 
   while (i < numLines) {
     const line = lines[i];
@@ -184,6 +185,11 @@ export function formatLatexComments(content: string, options?: FormatterOptions)
     if (!isSuppressed && pendingCmdClose === null && isTargetLine(line, patterns)) {
       const indentLength = line.length - line.trimStart().length;
       const indent = line.substring(0, indentLength);
+      const beforeIndent =
+        lastTrailingIndent !== null && lastTrailingIndent.length < indent.length
+          ? lastTrailingIndent
+          : indent;
+      const beforeCommentLine = `${beforeIndent}%`;
       const commentLine = `${indent}%`;
 
       // Remove existing pure comment lines and blank lines directly before this target in resultLines
@@ -193,7 +199,7 @@ export function formatLatexComments(content: string, options?: FormatterOptions)
 
       // Insert exactly commentCount comment lines before target
       for (let c = 0; c < commentCount; c++) {
-        resultLines.push(commentLine);
+        resultLines.push(beforeCommentLine);
       }
 
       // Insert the target line itself
@@ -209,6 +215,7 @@ export function formatLatexComments(content: string, options?: FormatterOptions)
 
       if (isMultiLineCmd) {
         pendingCmdClose = { depth: depthBefore, indent };
+        lastTrailingIndent = null;
       } else {
         while (i < numLines && isBlankOrPureCommentLine(lines[i])) {
           i++;
@@ -216,13 +223,15 @@ export function formatLatexComments(content: string, options?: FormatterOptions)
         for (let c = 0; c < commentCount; c++) {
           resultLines.push(commentLine);
         }
+        lastTrailingIndent = indent;
       }
     } else {
       resultLines.push(line);
       i++;
 
       if (pendingCmdClose !== null && depthAfter <= pendingCmdClose.depth) {
-        const closeCommentLine = `${pendingCmdClose.indent}%`;
+        const closeIndent = pendingCmdClose.indent;
+        const closeCommentLine = `${closeIndent}%`;
         pendingCmdClose = null;
 
         while (i < numLines && isBlankOrPureCommentLine(lines[i])) {
@@ -231,6 +240,9 @@ export function formatLatexComments(content: string, options?: FormatterOptions)
         for (let c = 0; c < commentCount; c++) {
           resultLines.push(closeCommentLine);
         }
+        lastTrailingIndent = closeIndent;
+      } else {
+        lastTrailingIndent = null;
       }
     }
 

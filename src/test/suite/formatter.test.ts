@@ -68,7 +68,7 @@ suite("LaTeX Vertical Comment Formatter Test Suite", () => {
 
   test("formatLatexComments removes unwanted blank lines and wraps multi-line \\shlokaH outside braces", () => {
     const input = `\\begin{Jnanankusham}\n\n    %<*२>%\n\n    \\pstart%\n\n        \\shlokaH{\n            Text\n        }\n\n    \\pend%\n    %</२>%\n\n\\end{Jnanankusham}`;
-    const expected = `%\n%\n%\n\\begin{Jnanankusham}\n    %\n    %\n    %\n    %<*२>%\n    %\n    %\n    %\n    \\pstart%\n        %\n        %\n        %\n        \\shlokaH{\n            Text\n        }\n    %\n    %\n    %\n    \\pend%\n    %\n    %\n    %\n    %</२>%\n%\n%\n%\n\\end{Jnanankusham}\n%\n%\n%`;
+    const expected = `%\n%\n%\n\\begin{Jnanankusham}\n%\n%\n%\n    %<*२>%\n    %\n    %\n    %\n    \\pstart%\n    %\n    %\n    %\n        \\shlokaH{\n            Text\n        }\n    %\n    %\n    %\n    \\pend%\n    %\n    %\n    %\n    %</२>%\n%\n%\n%\n\\end{Jnanankusham}\n%\n%\n%`;
     const result = formatLatexComments(input, { commentCount: 3 });
     assert.strictEqual(result, expected);
     assert.strictEqual(formatLatexComments(result, { commentCount: 3 }), expected);
@@ -133,5 +133,45 @@ suite("LaTeX Vertical Comment Formatter Test Suite", () => {
     assert.strictEqual(result.includes(`            \\Bfootnote{%`), true);
     assert.strictEqual(result.includes(`                \\pratIkam{पदम्} = अर्थः ।%`), true);
     assert.strictEqual(formatLatexComments(result, { commentCount: 3 }), result);
+  });
+
+  test("formatLatexComments uses lesser indentation between adjacent targets at different depths", () => {
+    const input = [
+      `\\pend%`,
+      `%`,
+      `%`,
+      `%`,
+      `    \\shlokaH{%`,
+      `        सिद्धीनामिष्टनैष्कर्म्यब्रह्मगानामियं चिरात् ।\\\\`,
+      `        अद्वैतसिद्धिरधुना चतुर्थी समजायत ॥%`,
+      `    }%`,
+      `%`,
+      `%`,
+      `%`,
+      `\\pstart%`,
+    ].join("\n");
+    const expected = [
+      `%`,
+      `%`,
+      `%`,
+      `\\pend%`,
+      `%`,
+      `%`,
+      `%`,
+      `    \\shlokaH{%`,
+      `        सिद्धीनामिष्टनैष्कर्म्यब्रह्मगानामियं चिरात् ।\\\\`,
+      `        अद्वैतसिद्धिरधुना चतुर्थी समजायत ॥%`,
+      `    }%`,
+      `%`,
+      `%`,
+      `%`,
+      `\\pstart%`,
+      `%`,
+      `%`,
+      `%`,
+    ].join("\n");
+    const result = formatLatexComments(input, { commentCount: 3 });
+    assert.strictEqual(result, expected);
+    assert.strictEqual(formatLatexComments(result, { commentCount: 3 }), expected);
   });
 });

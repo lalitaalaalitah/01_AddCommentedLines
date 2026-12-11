@@ -2,6 +2,12 @@
 
 All notable changes to the **LaTeX Vertical Comment Formatter** extension will be documented in this file.
 
+## [2.2.0] - 2026-12-11
+
+### Fixed
+- Preserved the lesser (outer) indentation for vertical `%` comment blocks between adjacent target markers at different nesting levels (e.g. `\pend%` at column 0 followed by `    \shlokaH{%` at 4 spaces), instead of re-indenting the `%` lines to match the deeper inner target.
+- Added unit test covering `\pend%` -> `    \shlokaH{%` -> `\pstart%` indentation preservation and idempotency.
+
 ## [2.1.0] - 2026-12-11
 
 ### Fixed
