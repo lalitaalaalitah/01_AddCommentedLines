@@ -2,6 +2,11 @@
 
 All notable changes to the **LaTeX Vertical Comment Formatter** extension will be documented in this file.
 
+## [2.3.0] - 2026-12-12
+
+### Changed
+- Republished extension package with updated `README.md` and `HOW_TO_USE.md` documentation, version badges, and formatting examples (originally committed after the `v2.2.0` tag).
+
 ## [2.2.0] - 2026-12-11
 
 ### Fixed

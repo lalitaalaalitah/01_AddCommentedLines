@@ -5,7 +5,7 @@
  * Author: lalitaalaalitah
  * Website: https://www.lalitaalaalitah.com
  * GitHub: https://github.com/lalitaalaalitah
- * Version: 2.2.0
+ * Version: 2.3.0
  *
  * Description:
  *   Core formatting module for LaTeX critical edition files. Inserts, normalizes,

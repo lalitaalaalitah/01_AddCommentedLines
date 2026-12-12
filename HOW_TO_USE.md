@@ -3,7 +3,7 @@
 **Author:** `lalitaalaalitah`  
 **Website:** [https://www.lalitaalaalitah.com](https://www.lalitaalaalitah.com)  
 **GitHub:** [https://github.com/lalitaalaalitah](https://github.com/lalitaalaalitah)  
-**Version:** `2.2.0`
+**Version:** `2.3.0`
 
 ---
 
@@ -17,7 +17,7 @@
 2. Open VS Code or Antigravity IDE.
 3. Open the Extensions sidebar (`Cmd+Shift+X` or `Ctrl+Shift+X`).
 4. Click the `...` (Views and More Actions) menu in the top-right corner of the Extensions panel.
-5. Select **Install from VSIX...** and choose `latex-vertical-comment-formatter-2.2.0.vsix`.
+5. Select **Install from VSIX...** and choose `latex-vertical-comment-formatter-2.3.0.vsix`.
 
 ---
 
@@ -55,7 +55,7 @@ npx mocha --ui tdd out/test/suite/formatter.test.js
    ```
 2. Open Extensions view (`Cmd+Shift+X` / `Ctrl+Shift+X`).
 3. Click **`...`** (top right) > **Install from VSIX...**
-4. Select `latex-vertical-comment-formatter-2.2.0.vsix`.
+4. Select `latex-vertical-comment-formatter-2.3.0.vsix`.
 
 ---
 

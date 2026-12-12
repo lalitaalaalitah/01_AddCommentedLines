@@ -1,6 +1,6 @@
 # LaTeX Vertical Comment Formatter for VS Code & Antigravity IDE
 
-[![Version](https://img.shields.io/badge/version-2.2.0-blue.svg)](https://github.com/lalitaalaalitah/01_AddCommentedLines)
+[![Version](https://img.shields.io/badge/version-2.3.0-blue.svg)](https://github.com/lalitaalaalitah/01_AddCommentedLines)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Marketplace](https://img.shields.io/badge/VS%20Code-Marketplace-purple.svg)](https://marketplace.visualstudio.com/items?itemName=lalitaalaalitah.latex-vertical-comment-formatter)
 [![Open VSX](https://img.shields.io/badge/Open%20VSX-Registry-orange.svg)](https://open-vsx.org/extension/lalitaalaalitah/latex-vertical-comment-formatter)
@@ -15,7 +15,7 @@
 - **Website:** [https://www.lalitaalaalitah.com](https://www.lalitaalaalitah.com)
 - **GitHub Profile:** [https://github.com/lalitaalaalitah](https://github.com/lalitaalaalitah)
 - **Repository:** [https://github.com/lalitaalaalitah/01_AddCommentedLines](https://github.com/lalitaalaalitah/01_AddCommentedLines)
-- **Version:** `2.2.0`
+- **Version:** `2.3.0`
 
 ---
 
